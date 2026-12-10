@@ -1,4 +1,4 @@
-// url=https://www.figma.com/design/JUw11jdWsS2ucmGDwhemqo/2026-12-8-ljx设计系统?node-id=1-30
+// url=https://www.figma.com/design/JUw11jdWsS2ucmGDwhemqo/2026-12-8-ljx设计系统?node-id=53-219
 // source=src/components/Button/Button.vue
 // component=Button
 import figma from 'figma'

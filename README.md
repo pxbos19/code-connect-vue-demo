@@ -66,13 +66,15 @@ const dialogOpen = ref(false)
 
 ## 已准备的 Figma 映射
 
-沿用 React demo 的同一份设计稿，**只完成本地模板，没有执行发布**：
+使用你提供的 Vue 设计节点，**只完成本地模板，没有执行发布**：
 
 | 设计节点 | 模板 | Vue 对应 |
 | --- | --- | --- |
-| Button `1:30` | Button.figma.ts | 文字、类型、尺寸、禁用状态 |
-| Dialog Body `9:488` | DialogBody.figma.ts | Type、Heading、Body、Dismissible、Slot / Slot 2 |
-| Dialog `9:588` | Dialog.figma.ts | 读取内部 SDS Dialog Body，生成同一个 Vue Dialog |
+| Button `53:219` | Button.figma.ts | 文字、类型、尺寸、禁用状态 |
+| Dialog Body `53:116` | DialogBody.figma.ts | Type、Heading、Body、Dismissible、Slot / Slot 2 |
+| Dialog 实例 `53:131` → 主组件 `9:588` | Dialog.figma.ts | 读取内部 SDS Dialog Body，生成同一个 Vue Dialog |
+
+`53:131` 是实例，Code Connect 需要关联它的主组件，因此 `Dialog.figma.ts` 的 URL 使用 `9:588`。发布后，`53:131` 及该主组件的其他实例会使用这份 Vue 映射。这个实例内部仍引用 SDS 的 Dialog Body，并未使用新复制的 `53:116`；两个入口分别映射到同一个 Vue Dialog。配置标签保持 `Vue`，与 React 映射区分。
 
 Slot 中直接放入、已关联到 **Vue** 的组件通过 `connectedInstances` 和 `executeTemplate()` 展开为具体 Vue 代码；默认按钮组放入 `<template #actions>`。SDS 原有未关联按钮仍显示组件引用。普通文字、Frame 和未关联的任意组件不会自动翻译为 Vue 代码。
 

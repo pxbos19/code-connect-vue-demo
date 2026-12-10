@@ -117,7 +117,8 @@ function dialog(key, type = 'Card', dismissible = true) {
 }
 
 test('官方 CLI 打包三个 Vue 模板及相对路径 helper，均指向现有真实设计节点', () => {
-  const nodes = { Button: '1-30', Dialog: '9-588', DialogBody: '9-488' }
+  // 53:131 是实例，必须关联它的主组件 9:588。
+  const nodes = { Button: '53-219', Dialog: '9-588', DialogBody: '53-116' }
   assert.equal(docs.size, 3)
   for (const [key, doc] of docs) {
     assert.equal(doc.label, 'Vue')
